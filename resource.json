@@ -1,0 +1,34 @@
+[
+  {
+    "id": "demo-downtown",
+    "name": "Downtown Community Cooling Center",
+    "address": "100 Example Avenue, Los Angeles, CA (fictional address)",
+    "wheelchairAccess": "Step-free entrance and accessible restrooms",
+    "status": "Open",
+    "statusUpdatedAt": "2026-12-05T18:00:00-08:00"
+  },
+  {
+    "id": "demo-eastside",
+    "name": "Eastside Neighborhood Cooling Center",
+    "address": "250 Sample Street, Los Angeles, CA (fictional address)",
+    "wheelchairAccess": "Ramp entrance; accessible restrooms",
+    "status": "Open",
+    "statusUpdatedAt": "2026-12-05T17:30:00-08:00"
+  },
+  {
+    "id": "demo-westside",
+    "name": "Westside Family Cooling Center",
+    "address": "75 Placeholder Boulevard, Los Angeles, CA (fictional address)",
+    "wheelchairAccess": "Step-free entrance; restroom access not confirmed",
+    "status": "Full",
+    "statusUpdatedAt": "2026-12-05T17:45:00-08:00"
+  },
+  {
+    "id": "demo-valley",
+    "name": "Valley Wellness Cooling Center",
+    "address": "410 Example Road, Los Angeles, CA (fictional address)",
+    "wheelchairAccess": "Wheelchair-accessible entrance and restrooms",
+    "status": "Open",
+    "statusUpdatedAt": "2026-12-05T17:15:00-08:00"
+  }
+]

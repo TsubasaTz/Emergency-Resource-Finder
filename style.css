@@ -1,0 +1,143 @@
+/* Set the default dark theme, white text, and monospace font. */
+:root {
+  color-scheme: dark;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #ffffff;
+  background: #050505;
+  line-height: 1.55;
+}
+
+/* Remove the browser's default space around the page. */
+body {
+  margin: 0;
+}
+
+/* Center the content and adjust the padding to the screen width. */
+main {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+
+/* Emphasize the app name and add space below it. */
+.app-name {
+  margin: 0 0 0.75rem;
+  font-weight: 650;
+}
+
+/* Give both heading levels a consistent line height. */
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Scale the main heading between 2rem and 3rem. */
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+/* Put buttons in a row and let them wrap on narrow screens. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Give all buttons square corners, white text, and a minimum height. */
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #a3a3a3;
+  border-radius: 0;
+  background: #262626;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* Give secondary buttons the same background as the page. */
+button.secondary {
+  background: #050505;
+}
+
+/* Invert the button colors on devices that support hovering. */
+@media (hover: hover) {
+  button:hover {
+    color: #050505;
+    background: #ffffff;
+  }
+}
+
+/* Make the focused button easy to spot during keyboard navigation. */
+button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Remove extra spacing when there is no message to display. */
+#message:empty {
+  margin: 0;
+}
+
+/* Show offline and other warnings in bold red when JavaScript sets data-warning. */
+#message[data-warning] {
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid #ff5c5c;
+  color: #ff5c5c;
+  background: #1b0b0b;
+  font-weight: 700;
+}
+
+/* Place the selected cooling center's details in a bordered panel. */
+article {
+  margin-top: 1rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid #666666;
+  background: #121212;
+}
+
+/* Add space above the list of cooling centers. */
+#center-list {
+  margin-top: 1rem;
+}
+
+/* Stack the center choices with even gaps and remove the default bullets. */
+.center-items {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Make each center's button fill its row and align its name to the left. */
+.resource-choice {
+  width: 100%;
+  text-align: left;
+}
+
+/* Add space above the selected center's heading. */
+article h2 {
+  margin-top: 1.25rem;
+}
+
+/* Arrange the detail fields in columns that fit the available space. */
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+/* Make detail labels, such as Address or Status, smaller and heavier. */
+dt {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+/* Remove the default indent so each detail value lines up with its label. */
+dd {
+  margin: 0;
+}

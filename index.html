@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Set the page language for browsers and screen readers. -->
+<html lang="en">
+<head>
+  <!-- Use UTF-8 and size the page to fit the device's screen. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Set the browser tab title and load the stylesheet. -->
+  <title>Cooling Center | Community Resource Finder</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Run app.js after the browser has parsed the HTML. -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- Display the app name and the page's main heading. -->
+    <header>
+      <p class="app-name">LA Emergency Resource Finder | CS3337</p>
+      <h1>COOLING CENTERS</h1>
+    </header>
+
+    <!-- Let the user clear the cooling-center data saved on this device. -->
+    <div class="actions">
+      <button id="clear-cache" class="secondary" type="button">Clear saved centers</button>
+    </div>
+
+    <!-- Display status updates and offline warnings. Screen readers announce changes politely. -->
+    <p id="message" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <!-- Keep the list hidden until JavaScript is ready to show the available centers. -->
+    <section id="center-list" aria-labelledby="center-list-heading" hidden>
+      <h2 id="center-list-heading">Available cooling centers</h2>
+      <ul id="center-items" class="center-items"></ul>
+    </section>
+
+    <!-- Show one center's details after the user selects it from the list. -->
+    <article id="resource" aria-labelledby="resource-name" hidden>
+      <button id="back-to-centers" class="secondary" type="button">Back to centers</button>
+      <h2 id="resource-name"></h2>
+
+      <!-- Pair each field label with a value that JavaScript fills in. -->
+      <dl>
+        <div>
+          <dt>Address</dt>
+          <dd id="resource-address"></dd>
+        </div>
+        <div>
+          <dt>Wheelchair access</dt>
+          <dd id="resource-access"></dd>
+        </div>
+        <div>
+          <dt>Last reported status</dt>
+          <dd id="resource-status"></dd>
+        </div>
+        <div>
+          <dt>Status last updated</dt>
+          <dd><time id="resource-updated"></time></dd>
+        </div>
+      </dl>
+    </article>
+
+    <!-- Show this message when JavaScript is disabled or unsupported. -->
+    <noscript><p>Enable JavaScript to view and save cooling centers.</p></noscript>
+  </main>
+</body>
+</html>
