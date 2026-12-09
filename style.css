@@ -81,13 +81,24 @@ button:focus-visible {
   margin: 0;
 }
 
+/* Give warning and success messages the same spacing, border, and weight. */
+#message[data-warning],
+#message[data-success] {
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid currentColor;
+  font-weight: 700;
+}
+
 /* Show offline and other warnings in bold red when JavaScript sets data-warning. */
 #message[data-warning] {
-  padding: 0.75rem 1rem;
-  border-inline-start: 4px solid #ff5c5c;
   color: #ff5c5c;
   background: #1b0b0b;
-  font-weight: 700;
+}
+
+/* Show restored connectivity in green when JavaScript sets data-success. */
+#message[data-success] {
+  color: #5cff8d;
+  background: #0b1b10;
 }
 
 /* Place the selected cooling center's details in a bordered panel. */

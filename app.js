@@ -36,9 +36,10 @@ let usingSavedCenters = false;
 let loadVersion = 0;
 let activeController = null;
 
-// Shows a message on the page's status area, optionally a warning.
-function showMessage(text, isWarning = false) {
+// Shows a message on the page's status area, optionally a warning or success.
+function showMessage(text, isWarning = false, isSuccess = false) {
   elements.message.toggleAttribute("data-warning", isWarning);
+  elements.message.toggleAttribute("data-success", isSuccess);
   elements.message.textContent = text;
 }
 
@@ -164,7 +165,7 @@ function showSavedCenters(reason = "You are offline.") {
 }
 
 // Load the latest list from the server or fall back to saved centers.
-async function loadCenters() {
+async function loadCenters(isReconnect = false) {
   // Mark this as the newest load and cancel any previous request.
   const version = ++loadVersion;
   if (activeController) {
@@ -228,7 +229,11 @@ async function loadCenters() {
     centers = resources;
     usingSavedCenters = false;
     renderCenterList();
-    showMessage("Choose a cooling center to view its details.");
+    if (isReconnect) {
+      showMessage("You are back online. Internet connection has been restored.", false, true);
+    } else {
+      showMessage("Choose a cooling center to view its details.");
+    }
   } catch {
     // Only the current load can switch the page to the saved list.
     if (version === loadVersion) {
@@ -302,12 +307,12 @@ async function registerServiceWorker() {
 }
 
 // Load the centers first, then register the service worker.
-async function initializeApp() {
-  await loadCenters();
+async function initializeApp(isReconnect = false) {
+  await loadCenters(isReconnect);
   await registerServiceWorker();
 }
 
 // Reload the list when connectivity comes back and start the app on page load.
-window.addEventListener("online", initializeApp);
+window.addEventListener("online", () => initializeApp(true));
 
 initializeApp();
